@@ -1,0 +1,120 @@
+{% set flavor_name = "baremetal" %}
+{% set image_name = "^(cirros.*-disk|TestVM)$" %}
+
+---
+version: 2
+title: Rally Task for OpenStack Ironic CI
+description: >
+  The task contains various scenarios to test Ironic Bare Metal service performance
+subtasks:
+  -
+    title: Node related workloads
+    workloads:
+      -
+        description: Check performance of list_nodes action
+        scenario:
+          IronicNodes.create_and_list_node: {}
+        runner:
+          constant:
+            times: 10
+            concurrency: 2
+        contexts:
+          users:
+            tenants: 1
+            users_per_tenant: 1
+          quotas:
+            ironic:
+              nodes: -1
+        sla:
+          max_avg_duration_per_atomic:
+            ironic.list_nodes: 15
+          failure_rate:
+            max: 0
+      -
+        description: Check performance of create_and_delete_node action
+        scenario:
+          IronicNodes.create_and_delete_node: {}
+        runner:
+          constant:
+            times: 10
+            concurrency: 2
+        contexts:
+          users:
+            tenants: 1
+            users_per_tenant: 1
+          quotas:
+            ironic:
+              nodes: -1
+        sla:
+          max_avg_duration_per_atomic:
+            ironic.create_node: 10
+            ironic.delete_node: 10
+          failure_rate:
+            max: 0
+  -
+    title: Chassis related workloads
+    workloads:
+      -
+        description: Check performance of list_chassis action
+        scenario:
+          IronicChassis.create_and_list_chassis: {}
+        runner:
+          constant:
+            times: 10
+            concurrency: 2
+        contexts:
+          users:
+            tenants: 1
+            users_per_tenant: 1
+          quotas:
+            ironic:
+              chassis: -1
+        sla:
+          max_avg_duration_per_atomic:
+            ironic.list_chassis: 10
+          failure_rate:
+            max: 0
+      -
+        description: Check performance of create_and_delete_chassis action
+        scenario:
+          IronicChassis.create_and_delete_chassis: {}
+        runner:
+          constant:
+            times: 10
+            concurrency: 2
+        contexts:
+          users:
+            tenants: 1
+            users_per_tenant: 1
+          quotas:
+            ironic:
+              chassis: -1
+        sla:
+          max_avg_duration_per_atomic:
+            ironic.create_chassis: 8
+            ironic.delete_chassis: 8
+          failure_rate:
+            max: 0
+  -
+    title: Port related workloads
+    workloads:
+      -
+        description: Check performance of list_ports action
+        scenario:
+          IronicPorts.create_and_list_ports: {}
+        runner:
+          constant:
+            times: 10
+            concurrency: 2
+        contexts:
+          users:
+            tenants: 1
+            users_per_tenant: 1
+          quotas:
+            ironic:
+              ports: -1
+        sla:
+          max_avg_duration_per_atomic:
+            ironic.list_ports: 10
+          failure_rate:
+            max: 0
